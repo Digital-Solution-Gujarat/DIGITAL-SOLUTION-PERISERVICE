@@ -4,213 +4,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f26522">
 
 <title>Digital Solution | PeriService Installer v1.0.60</title>
 
+<meta name="description" content="Digital Solution PeriService Installer. Official installation and support. Contact 8200798682.">
+
+<!-- Remove unwanted tracking parameters -->
+<script>
+(function () {
+  const url = new URL(window.location.href);
+  if (url.searchParams.has('utm_source')) {
+    url.searchParams.delete('utm_source');
+    history.replaceState(
+      null, '',
+      url.pathname + url.search + url.hash
+    );
+  }
+})();
+</script>
+
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+* {
+  box-sizing: border-box;
 }
 
-body{
-  min-height:100vh;
-  font-family:Arial,sans-serif;
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: #18212f;
   background:
-    radial-gradient(circle at 10% 10%,#ffe1ce,transparent 35%),
-    radial-gradient(circle at 90% 90%,#ffd6b9,transparent 35%),
-    linear-gradient(135deg,#fff8f3,#eef2f8);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px 16px;
-  color:#17202a;
+    radial-gradient(circle at top left,#ffe0c9,transparent 40%),
+    linear-gradient(135deg,#f5f7fb,#e9edf5);
 }
 
-.card{
-  width:100%;
-  max-width:540px;
-  background:rgba(255,255,255,.94);
-  border:1px solid #ffffff;
-  border-radius:25px;
-  padding:32px;
-  box-shadow:0 22px 65px rgba(70,45,25,.13);
-  position:relative;
-  overflow:hidden;
+.card {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(255,255,255,.96);
+  border-radius: 25px;
+  padding: 35px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.12);
+  border-top: 6px solid #f26522;
 }
 
-.card:before{
-  content:"";
-  position:absolute;
-  height:5px;
-  top:0;
-  left:0;
-  right:0;
-  background:linear-gradient(90deg,#ff8a35,#e64b00,#ffae62);
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
-.header{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin-bottom:28px;
+.logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 19px;
+  background: linear-gradient(135deg,#ff8b35,#dc4d08);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: 900;
+  box-shadow: 0 7px 18px #f2652250;
 }
 
-.logo{
-  width:55px;
-  height:55px;
-  border-radius:16px;
-  background:linear-gradient(135deg,#ff8b43,#e94e00);
-  color:white;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:25px;
-  font-weight:900;
-  box-shadow:0 7px 18px #f2652245;
+.brand {
+  color: #d95718;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-.brand{
-  font-size:17px;
-  font-weight:900;
-  color:#e85a17;
-  letter-spacing:1.5px;
+.tagline {
+  color: #7c8794;
+  font-size: 11px;
+  margin-top: 6px;
+  letter-spacing: 1px;
 }
 
-.tagline{
-  font-size:11px;
-  color:#89919c;
-  margin-top:5px;
-  letter-spacing:1px;
+h1 {
+  font-size: 36px;
+  margin: 15px 0;
+  line-height: 1.2;
 }
 
-h1{
-  font-size:32px;
-  line-height:1.2;
-  margin-bottom:13px;
-  color:#17202a;
-  letter-spacing:-.8px;
+.version {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #fff1e8;
+  color: #c84c13;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
 }
 
-.version{
-  display:inline-block;
-  background:#fff0e6;
-  color:#e65b18;
-  padding:8px 13px;
-  border-radius:30px;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:22px;
+.intro {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #536171;
+  margin: 25px 0;
 }
 
-.description{
-  font-size:15px;
-  color:#687383;
-  line-height:1.7;
-  margin-bottom:22px;
+.install {
+  width: 100%;
+  border: 0;
+  padding: 21px;
+  border-radius: 15px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(135deg,#ff812e,#e44c08);
+  box-shadow: 0 9px 20px #e75a2440;
+  cursor: pointer;
+  transition: .2s;
 }
 
-.install-btn{
-  display:block;
-  width:100%;
-  border:0;
-  border-radius:14px;
-  padding:19px;
-  background:linear-gradient(135deg,#ff873b,#e94e00);
-  color:#fff;
-  font-size:18px;
-  font-weight:800;
-  cursor:pointer;
-  box-shadow:0 9px 22px #ef6a2c45;
-  transition:.2s;
-  margin-bottom:25px;
+.install:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 25px #e75a2450;
 }
 
-.install-btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 13px 25px #ef6a2c55;
+.steps {
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 17px;
+  background: #fff7f1;
+  border: 1px solid #ffe4d3;
 }
 
-.install-btn:active{
-  transform:scale(.98);
+.steps h3 {
+  margin-top: 0;
+  font-size: 19px;
 }
 
-.setup{
-  background:linear-gradient(135deg,#fff8f2,#fff1e7);
-  border:1px solid #ffe2d0;
-  border-radius:16px;
-  padding:20px;
-  margin-bottom:20px;
+.steps p {
+  line-height: 1.8;
+  color: #46515f;
+  margin-bottom: 8px;
 }
 
-.setup h3{
-  font-size:16px;
-  margin-bottom:13px;
-  color:#26313e;
+.security {
+  margin-top: 22px;
+  color: #788391;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-.setup ol{
-  padding-left:20px;
-  color:#596575;
-  font-size:13px;
-  line-height:2;
+.contact {
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 17px;
+  text-align: center;
+  background: linear-gradient(135deg,#fff0e5,#fff8f2);
+  border: 1px solid #ffddc8;
 }
 
-.setup b{
-  color:#303c4b;
+.contact h3 {
+  margin: 0 0 12px;
+  color: #293544;
 }
 
-.info{
-  font-size:12px;
-  color:#89919c;
-  line-height:1.8;
-  margin-bottom:12px;
+.phone {
+  display: inline-block;
+  color: #d95718;
+  font-size: 29px;
+  font-weight: 900;
+  text-decoration: none;
 }
 
-.contact{
-  margin-top:22px;
-  border-radius:16px;
-  padding:18px;
-  text-align:center;
-  background:linear-gradient(135deg,#fff2e9,#fff8f3);
-  border:1px solid #ffe1ce;
+.support {
+  color: #788391;
+  font-size: 13px;
+  margin-top: 9px;
 }
 
-.contact-title{
-  font-size:13px;
-  font-weight:800;
-  color:#e65a17;
-  letter-spacing:1.5px;
-  margin-bottom:8px;
+.footer {
+  border-top: 1px solid #e9edf2;
+  margin-top: 28px;
+  padding-top: 20px;
+  text-align: center;
+  color: #8b929c;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-.contact-text{
-  font-size:12px;
-  color:#7a8491;
-  margin-bottom:6px;
+.footer strong {
+  color: #d95718;
 }
 
-.contact a{
-  text-decoration:none;
-  color:#202b39;
-  font-size:22px;
-  font-weight:800;
-}
+@media(max-width:500px) {
+  .card {
+    padding: 23px;
+    border-radius: 20px;
+  }
 
-.footer{
-  text-align:center;
-  font-size:11px;
-  color:#a0a7b0;
-  margin-top:23px;
-  line-height:1.7;
-}
+  h1 {
+    font-size: 29px;
+  }
 
-@media(max-width:480px){
-  .card{padding:24px 20px;border-radius:21px}
-  h1{font-size:28px}
-  .logo{width:48px;height:48px}
+  .brand {
+    font-size: 17px;
+  }
+
+  .intro {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
@@ -219,13 +221,15 @@ h1{
 
 <main class="card">
 
-  <header class="header">
+  <div class="header">
     <div class="logo">DS</div>
     <div>
       <div class="brand">DIGITAL SOLUTION</div>
-      <div class="tagline">TECHNOLOGY • SERVICE • SUPPORT</div>
+      <div class="tagline">
+        TECHNOLOGY · SERVICE · SUPPORT
+      </div>
     </div>
-  </header>
+  </div>
 
   <h1>PeriService Installer</h1>
 
@@ -233,61 +237,77 @@ h1{
     ● Release v1.0.60 &nbsp; | &nbsp; Windows 10 / 11
   </div>
 
-  <p class="description">
+  <p class="intro">
     Welcome to Digital Solution. Install PeriService
     on your computer quickly and securely using
     the official Digital Solution Launcher.
   </p>
 
-  <button class="install-btn" id="install">
+  <button class="install" id="install">
     Install PeriService &nbsp; →
   </button>
 
-  <section class="setup">
+  <div class="steps">
     <h3>⚙ First-Time Setup</h3>
-    <ol>
-      <li>Download and run
-        <b>Install-DigitalSolutionLauncher.bat</b> once.
-      </li>
-      <li>Return to this page and select
-        <b>Install PeriService.</b>
-      </li>
-      <li>Approve the browser's
-        <b>Open Digital Solution Installer</b>
-        prompt and Windows UAC request.
-      </li>
-    </ol>
-  </section>
 
-  <p class="info">
-    The installer downloads the approved MSI, verifies
-    its SHA256 checksum and starts Windows Installer.
+    <p>
+      1. Download and run
+      <b>Install-DigitalSolutionLauncher.bat</b>
+      once.
+    </p>
+
+    <p>
+      2. Return to this page and select
+      <b>Install PeriService.</b>
+    </p>
+
+    <p>
+      3. Approve the browser's
+      "Open Digital Solution Installer"
+      prompt and Windows UAC request.
+    </p>
+  </div>
+
+  <div class="security">
+    The installer downloads the approved MSI,
+    checks its SHA256 checksum, and starts
+    Windows Installer quietly.
+
     Windows security prompts are not bypassed.
-    Never approve an installation you did not request.
-  </p>
+    Do not approve an installation you did not request.
+  </div>
 
-  <p class="info">
-    If the launcher is not installed, download it
-    from your Digital Solution administrator's
-    official link.
-  </p>
+  <div class="contact">
+    <h3>Digital Solution Contact</h3>
 
-  <section class="contact">
-    <div class="contact-title">DIGITAL SOLUTION</div>
-    <div class="contact-text">For Technical Support & Assistance</div>
-    <a href="tel:8200798682">☎ 8200798682</a>
-  </section>
+    <a class="phone" href="tel:8200798682">
+      ☎ 8200798682
+    </a>
 
-  <footer class="footer">
-    Powered by Digital Solution<br>
-    © 2026 Digital Solution Gujarat. All Rights Reserved.
-  </footer>
+    <div class="support">
+      Installation Support & Technical Assistance
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>POWERED BY DIGITAL SOLUTION</strong>
+    <br>
+    Contact: 8200798682
+    <br>
+    Source: ChatGPT
+    <br>
+    © 2026 Digital Solution. All Rights Reserved.
+  </div>
 
 </main>
 
 <script>
-document.getElementById('install').addEventListener('click',()=>{
-  location.href='dsinstaller://install?app=periservice&version=1.0.60';
+document.getElementById('install')
+.addEventListener('click', function () {
+
+  window.location.href =
+    'dsinstaller://install?app=periservice&version=1.0.60';
+
 });
 </script>
 
