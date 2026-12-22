@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Solution | PeriService Installer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17202a;font:16px Arial,sans-serif;display:grid;min-height:100vh;place-items:center;padding:20px}
+.card{max-width:520px;width:100%;background:#fff;border-radius:18px;padding:28px;box-shadow:0 12px 36px #13223818}
+.brand{color:#f26522;font-weight:800;letter-spacing:.08em;font-size:13px}
+h1{margin:10px 0 6px;font-size:27px}.muted{color:#657080;line-height:1.55}
+button{width:100%;border:0;border-radius:10px;padding:16px;background:#f26522;color:white;font-weight:700;font-size:17px;cursor:pointer;margin:14px 0}
+button:hover{background:#d94f10}.steps{background:#fff7f2;padding:14px 18px;border-radius:12px;line-height:1.7;font-size:14px}
+.small{font-size:12px;color:#7a8491;line-height:1.5}
+a{color:#d94f10}
+</style></head>
+<body><main class="card">
+<div class="brand">DIGITAL SOLUTION</div>
+<h1>PeriService Installer</h1>
+<p class="muted">Release v1.0.60 · Windows 10 / 11</p>
+<p>Install PeriService on this computer using the Digital Solution Launcher.</p>
+<button id="install">Install PeriService</button>
+<div class="steps"><b>First-time setup</b><br>1. Download and run <b>Install-DigitalSolutionLauncher.bat</b> once.<br>2. Return to this page and select Install PeriService.<br>3. Approve the browser's “Open Digital Solution Installer” prompt and Windows UAC request.</div>
+<p class="small">The installer downloads the approved MSI, checks its SHA256 checksum, and starts Windows Installer quietly. Windows security prompts are not bypassed. Do not approve an installation you did not request.</p>
+<p class="small">If the launcher is not installed, download it from your Digital Solution administrator's official link.</p>
+</main>
+<script>
+document.getElementById('install').addEventListener('click',()=>{
+  location.href='dsinstaller://install?app=periservice&version=1.0.60';
+});
+</script></body></html>
