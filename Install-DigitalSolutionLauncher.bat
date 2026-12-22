@@ -1,22 +1,51 @@
 @echo off
-setlocal
-title DIGITAL SOLUTION - INSTALL LAUNCHER
+setlocal EnableExtensions
+title DIGITAL SOLUTION ^| PERISERVICE INSTALLER v1.0.60
 color 0B
-set "ROOT=%LOCALAPPDATA%\DigitalSolution\Launcher"
-set "SCRIPT=%ROOT%\DigitalSolutionLauncher.ps1"
-if not exist "%ROOT%" mkdir "%ROOT%"
-copy /y "%~dp0DigitalSolutionLauncher.ps1" "%SCRIPT%" >nul
-if errorlevel 1 (
-  echo Could not install Digital Solution Launcher.
-  pause
-  exit /b 1
-)
-reg add "HKCU\Software\Classes\dsinstaller" /ve /d "URL:Digital Solution Installer" /f >nul
-reg add "HKCU\Software\Classes\dsinstaller" /v "URL Protocol" /d "" /f >nul
-reg add "HKCU\Software\Classes\dsinstaller\DefaultIcon" /ve /d "\"%SystemRoot%\System32\shell32.dll\",2" /f >nul
-reg add "HKCU\Software\Classes\dsinstaller\shell\open\command" /ve /d "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Normal -File \"%SCRIPT%\" \"%%1\"" /f >nul
+cd /d "%~dp0"
+
+cls
 echo.
-echo Digital Solution Launcher registered for this Windows user.
-echo You can now open the PeriService installation link from the Digital Solution web page.
-echo Windows may show a browser confirmation and UAC approval when you install.
+echo  ========================================================================
+echo       DIGITAL SOLUTION  ^|  GUJARAT
+echo       PERISERVICE MASTER INSTALLER
+echo       VERSION 1.0.60
+echo  ------------------------------------------------------------------------
+echo       PREMIUM DOWNLOAD  ^|  VERIFIED INSTALLATION  ^|  AUTOMATED
+echo  ========================================================================
+echo.
+
+net session >nul 2>&1
+if not "%errorlevel%"=="0" (
+  echo  [ADMIN] Requesting Administrator permission...
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+  exit /b
+)
+
+set "PS1=%~dp0DigitalSolution_PeriService_Install_v1.0.60_AUTOCLOSE.ps1"
+if not exist "%PS1%" (
+  color 0C
+  echo  [ERROR] Premium PowerShell companion file is missing.
+  echo  Keep both PREMIUM files together in the same folder.
+  pause
+  exit /b 10
+)
+
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%PS1%"
+set "RC=%ERRORLEVEL%"
+echo.
+if not "%RC%"=="0" (
+  color 0C
+  echo  ========================================================================
+  echo                    INSTALLATION FAILED - CODE %RC%
+  echo  ========================================================================
+) else (
+  color 0A
+  echo  ========================================================================
+  echo             DIGITAL SOLUTION - INSTALLATION SUCCESS
+  echo                   PERISERVICE VERSION 1.0.60
+  echo  ========================================================================
+)
+echo.
 pause
+exit /b %RC%
