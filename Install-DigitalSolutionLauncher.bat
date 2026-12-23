@@ -1,51 +1,27 @@
 @echo off
 setlocal EnableExtensions
-title DIGITAL SOLUTION ^| PERISERVICE INSTALLER v1.0.60
-color 0B
-cd /d "%~dp0"
+title Digital Solution Installer v1.0.60
 
-cls
-echo.
-echo  ========================================================================
-echo       DIGITAL SOLUTION  ^|  GUJARAT
-echo       PERISERVICE MASTER INSTALLER
-echo       VERSION 1.0.60
-echo  ------------------------------------------------------------------------
-echo       PREMIUM DOWNLOAD  ^|  VERIFIED INSTALLATION  ^|  AUTOMATED
-echo  ========================================================================
-echo.
-
+:: Request Administrator permission
 net session >nul 2>&1
 if not "%errorlevel%"=="0" (
-  echo  [ADMIN] Requesting Administrator permission...
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
-  exit /b
+    echo Requesting Administrator permission...
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    exit /b
 )
 
-set "PS1=%~dp0DigitalSolution_PeriService_Install_v1.0.60_AUTOCLOSE.ps1"
-if not exist "%PS1%" (
-  color 0C
-  echo  [ERROR] Premium PowerShell companion file is missing.
-  echo  Keep both PREMIUM files together in the same folder.
-  pause
-  exit /b 10
-)
+:: Run the installer logic
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -EncodedCommand CgAkAEUAcgByAG8AcgBBAGMAdABpAG8AbgBQAHIAZQBmAGUAcgBlAG4AYwBlACAAPQAgACcAUwB0AG8AcAAnAAoAJABQAHIAbwBnAHIAZQBzAHMAUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAaQBsAGUAbgB0AGwAeQBDAG8AbgB0AGkAbgB1AGUAJwAKAFsATgBlAHQALgBTAGUAcgB2AGkAYwBlAFAAbwBpAG4AdABNAGEAbgBhAGcAZQByAF0AOgA6AFMAZQBjAHUAcgBpAHQAeQBQAHIAbwB0AG8AYwBvAGwAIAA9ACAAWwBOAGUAdAAuAFMAZQBjAHUAcgBpAHQAeQBQAHIAbwB0AG8AYwBvAGwAVAB5AHAAZQBdADoAOgBUAGwAcwAxADIACgAKACQATQBzAGkAVQByAGwAIAA9ACAAJwBoAHQAdABwAHMAOgAvAC8AZwBpAHQAaAB1AGIALgBjAG8AbQAvAHAAcgBhAGQAaQBwAHMAaQBuAGgAYgBjAGQAZQB2AGcAYQBuAGEALQBkAGUAdgAvAEQASQBHAEkAVABBAEwALQBTAE8ATABVAFQASQBPAE4ALQBQAEUAUgBJAFMARQBSAFYASQBDAEUALwByAGUAbABlAGEAcwBlAHMALwBkAG8AdwBuAGwAbwBhAGQALwB2ADEALgAwAC4ANgAwAC8AUABlAHIAaQBTAGUAcgB2AGkAYwBlAFMAZQB0AHUAcABfAHYAMQAuADAALgA2ADAALgBtAHMAaQAnAAoAJABNAHMAaQBQAGEAdABoACAAPQAgAEoAbwBpAG4ALQBQAGEAdABoACAAJABlAG4AdgA6AFQARQBNAFAAIAAnAFAAZQByAGkAUwBlAHIAdgBpAGMAZQBTAGUAdAB1AHAAXwB2ADEALgAwAC
+set "INSTALL_RESULT=%ERRORLEVEL%"
 
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%PS1%"
-set "RC=%ERRORLEVEL%"
-echo.
-if not "%RC%"=="0" (
-  color 0C
-  echo  ========================================================================
-  echo                    INSTALLATION FAILED - CODE %RC%
-  echo  ========================================================================
+if "%INSTALL_RESULT%"=="0" (
+    echo.
+    echo Installation completed. This window will close automatically.
+    timeout /t 5 /nobreak >nul
 ) else (
-  color 0A
-  echo  ========================================================================
-  echo             DIGITAL SOLUTION - INSTALLATION SUCCESS
-  echo                   PERISERVICE VERSION 1.0.60
-  echo  ========================================================================
+    echo.
+    echo Installation could not be completed. Please share the error with Digital Solution support.
+    pause
 )
-echo.
-pause
-exit /b %RC%
+
+exit /b %INSTALL_RESULT%
